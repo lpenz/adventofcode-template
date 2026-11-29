@@ -10,3 +10,12 @@ jobs:
       coveralls: true
       publish_cratesio: false
       publish_github_release: false
+  commit-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: commit-check/commit-check-action@v2.26.0
+        with:
+          branch: false
