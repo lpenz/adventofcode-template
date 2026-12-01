@@ -18,7 +18,6 @@ pub use color_eyre::eyre::OptionExt;
 pub use color_eyre::eyre::WrapErr;
 pub use color_eyre::eyre::eyre;
 
-#[macro_use]
 pub mod parser;
 
 /// Wrapper that adds Eq and Ord using Debug
