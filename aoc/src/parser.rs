@@ -26,9 +26,14 @@ pub type PResult<I, O, E = VerboseError<I>> = Result<(I, O), nom::Err<E>>;
 
 #[macro_export]
 macro_rules! parse_with {
-    ($parser:expr, $input:ident) => {{
+    ($parser:expr, $input:expr) => {{
+        use $crate::parser::Finish;
+        use $crate::parser::Parser;
+        use $crate::parser::all_consuming;
         let result = all_consuming($parser).parse(&$input).finish();
-        Ok(result.map_err(|e| eyre!("error reading input:\n{}", e))?.1)
+        Ok(result
+            .map_err(|e| $crate::parser::eyre!("error reading input:\n{}", e))?
+            .1)
     }};
 }
 
