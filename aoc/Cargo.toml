@@ -5,6 +5,8 @@ edition = "2024"
 
 [dependencies]
 argh = "0.1.19"
+ariadne = "0.6.0"
+chumsky = "0.14.2"
 color-eyre = "0.6.5"
 humantime = "2.4.0"
 nom = "8.0.0"
