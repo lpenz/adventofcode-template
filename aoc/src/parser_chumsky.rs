@@ -21,12 +21,8 @@ pub fn eprint_rich_error<'a>(src: &'a str, errs: &'a [Rich<'a, char>]) -> Result
     let mut end = 0_usize;
     for err in errs {
         let span = err.span(); // Range<usize>
-        if span.start() < start {
-            start = span.start() - 1;
-        }
-        if span.end() > end {
-            end = span.end() + 1;
-        }
+        start = start.min(span.start().saturating_sub(1));
+        end = end.max(span.end().saturating_add(1).min(src.len()));
         let spanrange = span.start()..span.end();
         let reason = err.reason(); // RichReason
         builder = builder.with_label(
